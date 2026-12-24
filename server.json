@@ -9,7 +9,7 @@
     "source": "github",
     "id": "1202418772"
   },
-  "version": "0.10.0",
+  "version": "0.11.0",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/hexamatic/pihole-mcp/main/assets/logo-256.png",
@@ -30,7 +30,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/hexamatic/pihole-mcp:0.10.0",
+      "identifier": "ghcr.io/hexamatic/pihole-mcp:0.11.0",
       "transport": {
         "type": "stdio"
       },
@@ -47,6 +47,19 @@
           "description": "Pi-hole admin password, or an application password (recommended — bypasses TOTP 2FA)",
           "isRequired": true,
           "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "PIHOLE_CUSTOM_HEADERS",
+          "description": "Extra headers attached to every request, for a Pi-hole behind an authenticating reverse proxy (Cloudflare Access, Authentik, Authelia). Newline-separated \"Name: value\" pairs, e.g. \"CF-Access-Client-Id: <client id>\\nCF-Access-Client-Secret: <client secret>\".",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "PIHOLE_CUSTOM_HEADERS_FILE",
+          "description": "Path to a file holding custom headers in the same newline-separated \"Name: value\" format, so credentials stay out of the process list. Mutually exclusive with PIHOLE_CUSTOM_HEADERS.",
+          "isRequired": false,
           "format": "string"
         },
         {
